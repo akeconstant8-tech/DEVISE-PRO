@@ -49,6 +49,11 @@ const loginMessage = document.getElementById("loginMessage");
 const registerMessage = document.getElementById("registerMessage");
 const forgotMessage = document.getElementById("forgotMessage");
 
+let rateCache = null;
+let rateCacheTimestamp = 0;
+let rateRequestPromise = null;
+let conversionTimeout = null;
+
 function formatNumber(value) {
     return new Intl.NumberFormat("fr-FR", {
         minimumFractionDigits: 2,
@@ -125,6 +130,48 @@ function toggleTheme() {
     }
 }
 
+async function fetchRates(baseCode) {
+    const now = Date.now();
+    if (rateCache && rateCache.baseCode === baseCode && now - rateCacheTimestamp < 60000) {
+        return rateCache.data;
+    }
+
+    if (rateRequestPromise && rateRequestPromise.baseCode === baseCode) {
+        return rateRequestPromise.promise;
+    }
+
+    rateRequestPromise = {
+        baseCode,
+        promise: (async () => {
+            const response = await fetch(`${API_URL}${baseCode}`);
+            if (!response.ok) {
+                throw new Error("Impossible de récupérer les taux.");
+            }
+
+            const data = await response.json();
+            rateCache = { baseCode, data };
+            rateCacheTimestamp = Date.now();
+            return data;
+        })()
+    };
+
+    try {
+        return await rateRequestPromise.promise;
+    } finally {
+        rateRequestPromise = null;
+    }
+}
+
+function scheduleConversion() {
+    if (conversionTimeout) {
+        window.clearTimeout(conversionTimeout);
+    }
+
+    conversionTimeout = window.setTimeout(() => {
+        convertir();
+    }, 250);
+}
+
 async function convertir(event) {
     if (event) {
         event.preventDefault();
@@ -144,13 +191,7 @@ async function convertir(event) {
     elements.rateInfo.textContent = "";
 
     try {
-        const response = await fetch(`${API_URL}${from}`);
-
-        if (!response.ok) {
-            throw new Error("Impossible de récupérer les taux.");
-        }
-
-        const data = await response.json();
+        const data = await fetchRates(from);
         const taux = data?.rates?.[to];
 
         if (!taux) {
@@ -275,32 +316,38 @@ async function refreshLiveRates() {
 }
 
 function renderRateChart() {
-    const chartCanvas = document.getElementById('rateChart');
-    if (!chartCanvas) return;
+    const chart = document.getElementById('rateChart');
+    if (!chart) return;
 
-    const ctx = chartCanvas.getContext('2d');
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
-            datasets: [{
-                label: 'USD / XOF',
-                data: [600, 603, 601, 605, 607, 606, 608],
-                borderColor: '#2563eb',
-                backgroundColor: 'rgba(37, 99, 235, 0.15)',
-                tension: 0.35,
-                fill: true,
-                pointRadius: 4,
-                pointHoverRadius: 5
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: true } },
-            scales: { y: { beginAtZero: false } }
-        }
-    });
+    const values = [600, 603, 601, 605, 607, 606, 608];
+    const width = 360;
+    const height = 220;
+    const padding = 28;
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    const range = max - min || 1;
+
+    const points = values.map((value, index) => {
+        const x = padding + (index / (values.length - 1)) * (width - padding * 2);
+        const y = height - padding - ((value - min) / range) * (height - padding * 2);
+        return `${x},${y}`;
+    }).join(' ');
+
+    const labels = values.map((value, index) => {
+        const x = padding + (index / (values.length - 1)) * (width - padding * 2);
+        const y = height - padding - ((value - min) / range) * (height - padding * 2);
+        return `<circle class="chart-point" cx="${x}" cy="${y}" r="4"></circle><text class="chart-label" x="${x}" y="${height - 8}" text-anchor="middle">${['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'][index]}</text>`;
+    }).join('');
+
+    chart.innerHTML = `
+        <rect x="0" y="0" width="${width}" height="${height}" rx="20" fill="rgba(15, 23, 42, 0.03)"></rect>
+        <g>
+            <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="rgba(148, 163, 184, 0.35)"></line>
+            <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="rgba(148, 163, 184, 0.35)"></line>
+        </g>
+        <polyline points="${points}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        ${labels}
+    `;
 }
 
 function bindEvents() {
@@ -320,7 +367,7 @@ function bindEvents() {
     }
 
     [elements.montant, elements.from, elements.to].forEach((element) => {
-        element.addEventListener("input", () => convertir());
+        element.addEventListener("input", () => scheduleConversion());
         element.addEventListener("change", () => convertir());
     });
 
