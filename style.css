@@ -396,20 +396,61 @@ select:focus {
 
 .currency-select-label img,
 .currency-option img {
-    width: 22px;
-    height: 16px;
-    border-radius: 3px;
+    width: 36px;
+    height: 27px;
+    border-radius: 8px;
     object-fit: cover;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
-.currency-flag {
-    display: inline-flex;
+.currency-select-chip,
+.currency-option {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 16px;
-    font-size: 1rem;
-    line-height: 1;
+    gap: 10px;
+}
+
+.currency-select-chip-text,
+.currency-option-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.currency-select-chip-text span,
+.currency-option-main {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.currency-select-chip-text small,
+.currency-option-text small {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.loading-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.rate-chart {
+    width: 100%;
+    height: 240px;
+}
+
+.chart-point {
+    fill: #2563eb;
+}
+
+.chart-label {
+    fill: #64748b;
+    font-size: 11px;
+    font-family: "Poppins", sans-serif;
 }
 
 .currency-select-menu {
