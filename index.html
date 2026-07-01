@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devise Pro | Tableau de bord</title>
+    <meta name="description" content="Tableau de bord moderne pour suivre les taux de change et convertir les devises.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img src="images/1111.png" alt="logo Devise Pro">
+                <div>
+                    <h2>Devise<span>Pro</span></h2>
+                    <p>Accédez à votre tableau de bord en toute sécurité.</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-form="loginForm">Connexion</button>
+                <button class="auth-tab" data-form="registerForm">Créer un compte</button>
+                <button class="auth-tab" data-form="forgotForm">Mot de passe oublié</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="field-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Votre adresse email" required>
+                </div>
+                <div class="field-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="convert-btn">Se connecter</button>
+                <p id="loginMessage" class="auth-message"></p>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <div class="field-group">
+                    <label for="registerName">Nom d'utilisateur</label>
+                    <input type="text" id="registerName" placeholder="ElijahCodex" required>
+                </div>
+                <div class="field-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="field-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="Choisissez un mot de passe" required>
+                </div>
+                <button type="submit" class="convert-btn">Créer un compte</button>
+                <p id="registerMessage" class="auth-message"></p>
+            </form>
+
+            <form id="forgotForm" class="auth-form">
+                <div class="field-group">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" placeholder="Email du compte" required>
+                </div>
+                <div class="field-group">
+                    <label for="forgotPassword">Nouveau mot de passe</label>
+                    <input type="password" id="forgotPassword" placeholder="Nouveau mot de passe" required>
+                </div>
+                <button type="submit" class="convert-btn">Réinitialiser</button>
+                <p id="forgotMessage" class="auth-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="appShell" class="wrapper hidden">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="images/1111.png" alt="logo Devise Pro">
+                <h2>Devise<span>Pro</span></h2>
+            </div>
+
+            <ul>
+                <li class="active"><a href="#"><i class="bi bi-grid-fill"></i> Tableau de bord</a></li>
+                <li><a href="#"><i class="bi bi-currency-exchange"></i> Convertisseur</a></li>
+                <li><a href="#"><i class="bi bi-person-fill"></i> Profil</a></li>
+                <li><a href="#"><i class="bi bi-gear-fill"></i> Paramètres</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="navbar-custom">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Rechercher une devise...">
+                </div>
+
+                <div class="right-menu">
+                    <button id="darkBtn" class="icon-btn" aria-label="Basculer le mode sombre"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button id="logoutBtnApp" class="icon-btn" aria-label="Déconnexion" title="Déconnexion"><i class="bi bi-box-arrow-right"></i></button>
+                    <button class="icon-btn"><i class="bi bi-bell-fill"></i></button>
+                    <div class="profile">
+                        <img src="images/2222.jpeg" alt="Photo de profil de l’administrateur">
+                        <div>
+                            <h6 id="profileNameDisplay">ElijahCodex</h6>
+                            <small id="profileEmailDisplay">akeconstant8@gmail.com</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="hero">
+                <div>
+                    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Plateforme premium</div>
+                    <h1>Bienvenue sur Devise Pro</h1>
+                    <p>Suivez les taux de change en temps réel avec une expérience bancaire premium, élégante et fluide.</p>
+                </div>
+                <button class="btn-primary-custom"><i class="fa-solid fa-arrow-right"></i> Nouvelle conversion</button>
+            </section>
+
+            <section class="cards">
+                <div class="card-dashboard" data-rate-card="USD">
+                    <div class="card-dashboard__body">
+                        <div class="card-badge">
+                            <img src="https://flagcdn.com/w40/us.png" alt="États-Unis" class="flag-chip">
+                            <small>USD</small>
+                        </div>
+                        <h3>1 USD</h3>
+                        <span class="rate-value" data-rate-value>Chargement…</span>
+                    </div>
+                    <div class="card-dashboard__icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                </div>
+
+                <div class="card-dashboard" data-rate-card="EUR">
+                    <div class="card-dashboard__body">
+                        <div class="card-badge">
+                            <img src="https://flagcdn.com/w40/eu.png" alt="Zone euro" class="flag-chip">
+                            <small>EUR</small>
+                        </div>
+                        <h3>1 EUR</h3>
+                        <span class="rate-value" data-rate-value>Chargement…</span>
+                    </div>
+                    <div class="card-dashboard__icon"><i class="fa-solid fa-euro-sign"></i></div>
+                </div>
+
+                <div class="card-dashboard" data-rate-card="GBP">
+                    <div class="card-dashboard__body">
+                        <div class="card-badge">
+                            <img src="https://flagcdn.com/w40/gb.png" alt="Royaume-Uni" class="flag-chip">
+                            <small>GBP</small>
+                        </div>
+                        <h3>1 GBP</h3>
+                        <span class="rate-value" data-rate-value>Chargement…</span>
+                    </div>
+                    <div class="card-dashboard__icon"><i class="fa-solid fa-pound-sign"></i></div>
+                </div>
+
+                <div class="card-dashboard" data-rate-card="XOF">
+                    <div class="card-dashboard__body">
+                        <div class="card-badge">
+                            <img src="https://flagcdn.com/w40/ci.png" alt="Côte d’Ivoire" class="flag-chip">
+                            <small>XOF</small>
+                        </div>
+                        <h3>1 XOF</h3>
+                        <span class="rate-value" data-rate-value>Chargement…</span>
+                    </div>
+                    <div class="card-dashboard__icon"><i class="fa-solid fa-wallet"></i></div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel converter-panel">
+                    <div class="panel-header">
+                        <h3>Convertisseur</h3>
+                        <span>En direct</span>
+                    </div>
+
+                    <form id="converter-form" class="converter-form">
+                        <div class="field-group">
+                            <label for="montant">Montant</label>
+                            <input type="number" id="montant" min="0.01" step="0.01" value="100" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="from-picker">De</label>
+                            <div class="currency-select" data-target="from">
+                                <button type="button" id="from-picker" class="currency-select-toggle" data-target="from">
+                                    <span class="currency-select-label"></span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                                <div class="currency-select-menu">
+                                    <input type="text" class="currency-search" placeholder="Rechercher un pays ou une devise…" aria-label="Rechercher une devise">
+                                    <div class="currency-options"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="from" value="USD">
+                        </div>
+
+                        <div class="swap-row">
+                            <button type="button" id="swap" class="swap-btn" aria-label="Inverser les devises">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="to-picker">Vers</label>
+                            <div class="currency-select" data-target="to">
+                                <button type="button" id="to-picker" class="currency-select-toggle" data-target="to">
+                                    <span class="currency-select-label"></span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                                <div class="currency-select-menu">
+                                    <input type="text" class="currency-search" placeholder="Rechercher un pays ou une devise…" aria-label="Rechercher une devise">
+                                    <div class="currency-options"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="to" value="XOF">
+                        </div>
+
+                        <button type="submit" id="convertBtn" class="convert-btn">Convertir</button>
+                    </form>
+                </div>
+
+                <div class="panel result-panel">
+                    <div class="panel-header">
+                        <h3>Résultat</h3>
+                        <span>Mis à jour</span>
+                    </div>
+                    <div class="result-card" id="result-card">
+                        <div id="resultat" class="result-value">Sélectionnez des devises pour commencer.</div>
+                        <div id="rate-info" class="rate-info"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel chart-panel">
+                <div class="panel-header">
+                    <h3>Graphique des taux</h3>
+                    <span>Évolution récente</span>
+                </div>
+                <canvas id="rateChart" height="220"></canvas>
+            </section>
+
+            <footer class="footer">
+                <div class="footer-left">
+                    <h4>Devise Pro</h4>
+                    <p>Suivez vos conversions en temps réel avec élégance.</p>
+                </div>
+                <div class="footer-right">
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                    <a href="#"><i class="bi bi-github"></i></a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
